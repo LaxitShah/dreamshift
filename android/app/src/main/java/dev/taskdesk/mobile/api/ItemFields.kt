@@ -18,7 +18,7 @@ import dev.taskdesk.mobile.gen.stepOutput
 
 /**
  * The chat rows come from the item (shared/contracts/chatitem.schema.json): the app asks for the events page with
- * `item=1` (ChatPage.path), and the server sends each event once, as its item plus what the item does not carry
+ * `item=2` (ChatPage.path), and the server sends each event once, as its item plus what the item does not carry
  * (server/phoneitems.ts). The screens read the event's fields, so every event is filled from its item when it is
  * decoded: each field the event leaves out is taken from the item. An older server sends the event's own fields (and
  * maybe no item), which then stay as they are. The same rule as the iPhone's ItemFields.swift; both run every case of
@@ -26,8 +26,10 @@ import dev.taskdesk.mobile.gen.stepOutput
  * are generated with the items (scripts/gen-contracts.ts, gen/ChatItem.kt).
  */
 object ItemFields {
-    /** The query flag of an app that reads the item. */
-    const val SHAPE = "item=1"
+    /** The query flag of an app that reads the item (server/phoneitems.ts): `item=2`, every field once; builds before it
+     *  sent `item=1`, which keeps a few small values on the event too. A server from before `item=2` answers the older
+     *  shape, which the app reads as well. */
+    const val SHAPE = "item=2"
 
     private fun some(s: String?): String? = s?.takeIf { it.isNotEmpty() }
     private fun notePart(p: Part): NotePart = NotePart(p.key, p.vars, p.subs?.mapValues { notePart(it.value) })

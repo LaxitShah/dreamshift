@@ -1,7 +1,7 @@
 import Foundation
 
 /// The chat rows come from the item (shared/contracts/chatitem.schema.json): the app asks for the events page with
-/// `item=1` (API.eventsPath), and the server sends each event once, as its item plus what the item does not carry
+/// `item=2` (API.eventsPath), and the server sends each event once, as its item plus what the item does not carry
 /// (server/phoneitems.ts). The views read the event's fields, so every event is filled from its item when it is
 /// decoded: each field the event leaves out is taken from the item. An older server sends the event's own fields
 /// (and maybe no item), which then stay as they are. The same rule as Android's ItemFields.kt, both run every case of
