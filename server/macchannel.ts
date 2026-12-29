@@ -1423,7 +1423,7 @@ export function setMacAuto(person: string | null, on: boolean, waiting = false):
     for (const t of listTasks()) {
       if ((t.owner ?? null) !== person || t.status === 'archived') continue;
       for (const e of getEvents(t.id)) {
-        if (e.kind !== 'ask' || e.answered || e.proposal?.kind !== 'mac' || (e as { mac?: MacState }).mac?.[0]) continue;
+        if (e.kind !== 'ask' || e.answered || e.copied || e.proposal?.kind !== 'mac' || (e as { mac?: MacState }).mac?.[0]) continue;
         if (e.commands[0]) approveCardCommand(t.id, e.id, 0, autoBy(person));
       }
     }
